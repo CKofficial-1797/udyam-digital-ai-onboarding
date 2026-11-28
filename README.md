@@ -2,7 +2,6 @@
 
 A small business owner talks to an AI advisor on their phone, in English or Hindi, gets one clear monthly price, completes KYC by photo and tracks the order, without a sales visit.
 
-Built by **team BlackHack** (Ayush Sahu and Chandrakant Gorain, NIT Jamshedpur) for the Accel YTL Hackathon 2026, Enterprise Track A. The case uses a fictional operator, Accel Telecom, and its B2B arm, Accel Business. All data is synthetic.
 
 ## What it does
 
