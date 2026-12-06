@@ -22,27 +22,28 @@ https://drive.google.com/file/d/15cCyJXTFYchomhYF5hWKr0gtiwDLr6y1/view?usp=drive
 
 ![System architecture](docs/images/system-architecture.webp)
 
-| Component | Responsibility |
-|---|---|
-| **Frontend** (React) | The customer journey and back-office. Talks only to Spring |
-| **Backend** (Spring Boot) | Rules engine, orders, KYC checks, tracker, back-office and mock GST/Udyam registries |
-| **AI service** (FastAPI) | Stateless. Runs the advisor's tool-calling loop and the guard, and handles document quality checks and extraction. The only part that holds the Gemini key |
-| **Neon PostgreSQL** | Provided data, sessions, orders, consent, extracted fields and assignments |
-| **Offline training** | `ai-service/ml/train_propensity.py` exports the model as JSON. Java scores leads with it, so no Python runs in the back-office path |
+<img width="1920" height="1080" alt="Screenshot (593)" src="https://github.com/user-attachments/assets/6416b62e-f84f-4cad-b811-15cddea51c9e" />
+<img width="1920" height="1080" alt="Screenshot (594)" src="https://github.com/user-attachments/assets/1851df35-49d7-4cad-9a81-3fbe1fc0e4f0" />
+<img width="1920" height="1080" alt="Screenshot (595)" src="https://github.com/user-attachments/assets/4c0bb58d-091b-4ee5-a78a-732082c44cce" />
+<img width="1920" height="1080" alt="Screenshot (596)" src="https://github.com/user-attachments/assets/e1fd8c59-8339-4e13-8155-cb7d726f43b7" />
+<img width="1920" height="1080" alt="Screenshot (597)" src="https://github.com/user-attachments/assets/4d71033a-e7d4-4fec-9079-e3c6e944e9a1" />
+<img width="1920" height="1080" alt="Screenshot (598)" src="https://github.com/user-attachments/assets/d888f086-bde7-4bd0-9340-b8a1bd5b0027" />
+<img width="1920" height="1080" alt="Screenshot (599)" src="https://github.com/user-attachments/assets/b3d5a362-4c6c-4245-b353-627597edb0d2" />
+<img width="1920" height="1080" alt="Screenshot (600)" src="https://github.com/user-attachments/assets/e86310d5-5b50-4400-a31c-4122f779c04b" />
+<img width="1920" height="1080" alt="Screenshot (601)" src="https://github.com/user-attachments/assets/ac1f4a8a-950c-40e1-aa45-0d5be372b138" />
+<img width="1920" height="1080" alt="Screenshot (602)" src="https://github.com/user-attachments/assets/09d62494-4b68-4c79-b46e-b139427469d4" />
+<img width="1920" height="1080" alt="Screenshot (603)" src="https://github.com/user-attachments/assets/4a8fc42c-8eae-4576-b353-c6e3b2f55ac0" />
+<img width="1920" height="1080" alt="Screenshot (605)" src="https://github.com/user-attachments/assets/b383f8a8-988c-4105-8783-4e4fcb1112bf" />
+<img width="1920" height="1080" alt="Screenshot (609)" src="https://github.com/user-attachments/assets/3cb25d57-01b1-4473-890f-d911d68ebf38" />
+<img width="1920" height="1080" alt="Screenshot (610)" src="https://github.com/user-attachments/assets/7f91ab7e-3003-4d92-b341-55c73f470a4a" />
+<img width="1920" height="1080" alt="Screenshot (611)" src="https://github.com/user-attachments/assets/dc0f32e9-0f46-470b-859b-0d63f09dee3f" />
+<img width="1920" height="1080" alt="Screenshot (612)" src="https://github.com/user-attachments/assets/e770f5b1-1623-4c96-a76f-56fc5177a9cf" />
+<img width="1920" height="1080" alt="Screenshot (614)" src="https://github.com/user-attachments/assets/a11f8aba-2c1e-4383-9c3b-eb725141a3a3" />
 
-### Advisor flow
+<img width="1920" height="1080" alt="Screenshot (615)" src="https://github.com/user-attachments/assets/ca7a7d91-cf8b-403d-9e5c-4b5f824de25e" />
+<img width="1920" height="1080" alt="Screenshot (617)" src="https://github.com/user-attachments/assets/6388e115-d00b-4df8-bb83-3608f97b8031" />
 
-![Advisor flow](docs/images/advisor-flow.png)
 
-### Quote, checkout and KYC flow
-
-Uploads go to a temp file only for the extraction call and are deleted straight after. Blurry photos are refused before any Gemini call.
-
-![Quote and KYC flow](docs/images/quote-kyc-flow.png)
-
-### Tracker flow
-
-![Tracker flow](docs/images/tracker-flow.png)
 
 ## Tech stack
 
