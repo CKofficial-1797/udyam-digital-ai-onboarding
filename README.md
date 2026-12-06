@@ -2,8 +2,7 @@
 
 A small business owner talks to an AI advisor on their phone, in English or Hindi, gets one clear monthly price, completes KYC by photo and tracks the order, without a sales visit.
 
-### DEMO 
-https://drive.google.com/file/d/15cCyJXTFYchomhYF5hWKr0gtiwDLr6y1/view?usp=drivesdk
+
 
 
 ## What it does
@@ -21,6 +20,8 @@ https://drive.google.com/file/d/15cCyJXTFYchomhYF5hWKr0gtiwDLr6y1/view?usp=drive
 ## Architecture
 
 ![System architecture](docs/images/system-architecture.webp)
+
+## Screenshots
 
 <img width="1920" height="1080" alt="Screenshot (593)" src="https://github.com/user-attachments/assets/6416b62e-f84f-4cad-b811-15cddea51c9e" />
 <img width="1920" height="1080" alt="Screenshot (594)" src="https://github.com/user-attachments/assets/1851df35-49d7-4cad-9a81-3fbe1fc0e4f0" />
@@ -166,47 +167,3 @@ npm run dev
 
 The browser only talks to the Vite server, which proxies `/api` to Spring.
 
-## Try it
-
-**Advisor.** Open the customer app, click **Talk to the advisor** and send:
-
-```text
-I run a kirana store in Ludhiana, 3 staff, one shop, no GST
-```
-
-**KYC.** Specimen documents are in `data/kyc_documents/`. Each applicant has its own expected verdict, listed in `backend/src/test/resources/kyc/expected-verdicts.json`. The order's GSTIN must match the applicant's documents, or the profile check fails. For example:
-
-| Applicant | Expected result |
-|---|---|
-| K03 | Verified |
-| K11 | Action required: address proof too old |
-| K06 | Rejected |
-| K04 | GST certificate too blurry to read |
-
-**Tracker demo controls.** With `demo-mode: true`, open `/track/<orderId>?demo=1` to move an order forward or put it on hold. No field system is connected, so this is the only way an order moves past install scheduling.
-
-## Tests
-
-| Suite | Command | Run from | Passing |
-|---|---|---|---|
-| Backend (JUnit) | `mvn clean test` | `backend/` | 480 |
-| AI service (pytest) | `.venv\Scripts\python -m pytest -q` | `ai-service/` | 146 |
-| Frontend (Vitest) | `npm run test` | `frontend/` | 163 |
-
-These need no database, network or Gemini key. The AI service tests use a fake model. Frontend build: `npm run build`.
-
-Retrain the propensity model from `ai-service/`, after `pip install -r ml/requirements.txt`:
-
-```bash
-.venv/Scripts/python ml/train_propensity.py
-```
-
-Same seed, same metrics. On 5-fold cross-validation the AUC is 0.699, and the top 20% of leads by score hold 37.5% of activations. See [the model report](ai-service/ml/REPORT.md).
-
-## Privacy and security
-
-- **Consent:** KYC can't start without per-purpose consent, based on a versioned notice in English and Hindi. Withdrawing deletes the extracted data and check results.
-- **Data minimisation:** raw images are never stored; only the extracted fields are kept.
-- **Masking:** GSTIN, Udyam and ID numbers are masked in API responses and logs. Logs carry no chat text or extracted values.
-- **Secrets:** kept in git-ignored files. Spring and the AI service authenticate with a shared token, and only the AI service holds the Gemini key.
-- **External AI:** chat text, the business profile and document images go to the Google Gemini API.
