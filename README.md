@@ -2,6 +2,9 @@
 
 A small business owner talks to an AI advisor on their phone, in English or Hindi, gets one clear monthly price, completes KYC by photo and tracks the order, without a sales visit.
 
+### DEMO 
+https://drive.google.com/file/d/15cCyJXTFYchomhYF5hWKr0gtiwDLr6y1/view?usp=drivesdk
+
 
 ## What it does
 
